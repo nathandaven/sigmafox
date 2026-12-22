@@ -42,7 +42,9 @@
   --toolbarbutton-background-color-hover: var(--tinter-hover) !important;
   --toolbarbutton-background-color-active: var(--tinter-selected) !important;
   --toolbarbutton-icon-fill: var(--tinter-muted) !important;
-  --toolbarbutton-border-radius: 6px !important;
+  --toolbarbutton-border-radius: 5px !important;
+  --toolbarbutton-padding-inner: 3px !important;
+  --toolbarbutton-padding-outer: 1px !important;
   --tab-background-color: transparent !important;
   --tab-background-color-hover: var(--tinter-hover) !important;
   --tab-background-color-selected: var(--tinter-selected) !important;
@@ -781,6 +783,39 @@ body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar
   border-inline-start: 1px solid var(--tinter-border) !important;
 }
 
+/* the sidebar footer spreads its buttons across the full width, which strands
+   four icons far apart. pack them at the start. */
+.buttons-wrapper,
+button-group.tools-and-extensions {
+  width: auto !important;
+  flex: 0 1 auto !important;
+  justify-content: flex-start !important;
+  gap: 2px !important;
+}
+
+/* and keep each button its own size instead of letting it stretch. */
+button-group.tools-and-extensions > * {
+  flex: 0 0 auto !important;
+}
+
+/* firefox pads toolbar buttons 8px a side, which gives 36px squares. the
+   padding tokens drive the box size for every button, so shrinking them keeps
+   the row aligned. centring keeps the hover square square. */
+#nav-bar-customization-target {
+  align-items: center !important;
+}
+
+#nav-bar .toolbarbutton-1,
+#PanelUI-button {
+  align-self: center !important;
+  max-height: 24px !important;
+  min-height: 24px !important;
+}
+
+#PanelUI-button {
+  margin: 0 !important;
+}
+
 sidebar-main {
   width: 100% !important;
   min-width: 0 !important;
@@ -900,6 +935,18 @@ sidebar-main {
 #tabbrowser-tabs[orient="vertical"] :is(.tab-throbber, .tab-icon-pending, .tab-icon-image, .tab-sharing-icon-overlay, .tab-icon-overlay) {
   width: 12px !important;
   height: 12px !important;
+}
+
+/* the loading throbber kept firefox's wider margin, so swapping it in for the
+   favicon moved the label by a pixel or two. give it the icon's box. */
+#tabbrowser-tabs[orient="vertical"] :is(.tab-throbber, .tab-icon-pending) {
+  flex: 0 0 12px !important;
+  margin: 0 6px 0 0 !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-icon-stack {
+  flex: 0 0 18px !important;
+  width: 18px !important;
 }
 
 #tabbrowser-tabs[orient="vertical"] .tab-icon-image {
@@ -1109,7 +1156,8 @@ panel,
   appearance: none !important;
   -moz-default-appearance: none !important;
   box-sizing: border-box !important;
-  max-width: var(--overflow-menu-width) !important;
+  /* no width cap here: extension popups size their own content and a shared
+     cap cropped them. the menu panels set their width further down. */
   background: var(--tinter-panel) !important;
   color: var(--tinter-text) !important;
   border: 0 !important;
@@ -1148,8 +1196,7 @@ menupopup {
 }
 
 #appMenu-popup,
-#widget-overflow,
-#unified-extensions-panel {
+#widget-overflow {
   --menu-panel-width: var(--overflow-menu-width) !important;
   --menu-panel-width-wide: var(--overflow-menu-width) !important;
   --panel-width: var(--overflow-menu-width) !important;
@@ -1158,10 +1205,126 @@ menupopup {
 }
 
 #appMenu-popup panelview,
-#widget-overflow panelview,
-#unified-extensions-panel panelview {
+#widget-overflow panelview {
   min-width: var(--overflow-menu-width) !important;
   max-width: var(--overflow-menu-width) !important;
+}
+
+/* extension popups draw their own surface and are sized by the add-on, so the
+   menu padding would inset their layout. */
+panel:has(browser)::part(content),
+panel:has(iframe)::part(content) {
+  padding: 0 !important;
+}
+
+panel:has(browser),
+panel:has(iframe) {
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* the extensions panel carries a name and a permission sentence per row, which
+   needs more room than a menu of labels. */
+#unified-extensions-panel {
+  --menu-panel-width: 320px !important;
+  --menu-panel-width-wide: 320px !important;
+  --panel-width: 320px !important;
+  --overflow-menu-width: 320px !important;
+  width: 320px !important;
+  min-width: 320px !important;
+  max-width: 320px !important;
+}
+
+#unified-extensions-panel panelview {
+  min-width: 320px !important;
+  max-width: 320px !important;
+}
+
+#unified-extensions-view .panel-header {
+  box-sizing: border-box !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 8px !important;
+}
+
+#unified-extensions-view .panel-header > h1 {
+  margin: 0 !important;
+  color: var(--tinter-text) !important;
+  font-size: 12px !important;
+  font-weight: 450 !important;
+  text-align: start !important;
+}
+
+#unified-extensions-view .panel-subview-body {
+  padding: 4px !important;
+}
+
+/* an extension row carries a name and a permission sentence, so it has to grow
+   with its text. firefox pins the row and its action button to a menu height,
+   which clipped both lines. */
+#unified-extensions-view .unified-extensions-item,
+#unified-extensions-view .unified-extensions-item-row-wrapper,
+#unified-extensions-view .unified-extensions-item-action-button {
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+#unified-extensions-view .unified-extensions-item {
+  min-height: 44px !important;
+  padding: 2px 0 !important;
+}
+
+#unified-extensions-view .unified-extensions-item-action-button {
+  align-items: flex-start !important;
+  gap: 8px !important;
+  padding: 5px 6px !important;
+  overflow: visible !important;
+}
+
+#unified-extensions-view .unified-extensions-item-contents {
+  gap: 1px !important;
+  padding-inline-start: 0 !important;
+}
+
+#unified-extensions-view .toolbarbutton-badge-stack,
+#unified-extensions-view .unified-extensions-item .toolbarbutton-icon {
+  box-sizing: border-box !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+}
+
+#unified-extensions-view .unified-extensions-item-name {
+  color: var(--tinter-text) !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+}
+
+#unified-extensions-view .unified-extensions-item-message,
+#unified-extensions-view .unified-extensions-item-message-deck,
+#unified-extensions-view .unified-extensions-item-message-hover,
+#unified-extensions-view .unified-extensions-item-message-hover-deck {
+  color: var(--tinter-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+}
+
+#unified-extensions-view .unified-extensions-item-menu-button {
+  box-sizing: border-box !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  padding: 2px 4px !important;
+  align-self: center !important;
+}
+
+/* firefox puts a rule above the customize row in the overflow panel. */
+#widget-overflow-mainView > toolbarseparator {
+  display: none !important;
 }
 
 #appMenu-popup .panel-subview-body,
@@ -1249,7 +1412,9 @@ toolbarseparator {
    label starts at the same inset. the zoom buttons and the back arrow keep
    theirs. */
 #appMenu-popup
-  .subviewbutton:not([id^="appMenu-zoom"]):not(.subviewbutton-back)
+  .subviewbutton:not([id^="appMenu-zoom"]):not(.subviewbutton-back):not(
+    #appMenu-fullscreen-button2
+  )
   > .toolbarbutton-icon {
   display: none !important;
 }
