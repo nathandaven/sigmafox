@@ -103,6 +103,75 @@
     padding: 0 16px 16px !important;
   }
 
+  /* the pane heading sits right on top of the first card. */
+  moz-page-header {
+    margin-block-end: 6px !important;
+    padding-block-end: 4px !important;
+  }
+
+  /* the sidebar heading (logo plus "Einstellungen") sits directly on the first
+     category row. the wrapper lives in the component's shadow tree, so it gets
+     a bare selector rather than one anchored to the host. */
+  .page-nav-heading-wrapper {
+    margin-block-end: 10px !important;
+    padding-block-end: 4px !important;
+    margin-block-start: 4px !important;
+  }
+
+  /* toggle switches: the off knob used the border colour, which left it dim
+     against the track. the pressed state keeps the accent. */
+  moz-toggle {
+    --toggle-background-color: var(--tinter-raised) !important;
+    --toggle-background-color-hover: var(--tinter-hover) !important;
+    --toggle-background-color-active: var(--tinter-selected) !important;
+    --toggle-border-color: var(--tinter-border) !important;
+    --toggle-border-color-hover: var(--tinter-line) !important;
+    --toggle-border-color-active: var(--tinter-line) !important;
+    --toggle-dot-background-color: var(--tinter-muted) !important;
+    --toggle-dot-background-color-hover: var(--tinter-text) !important;
+    --toggle-background-color-pressed: var(--tinter-accent) !important;
+    --toggle-background-color-pressed-hover: var(--tinter-accent) !important;
+    --toggle-background-color-pressed-active: var(--tinter-accent) !important;
+    --toggle-dot-background-color-on-pressed: var(--tinter-bg) !important;
+  }
+
+  /* checkboxes are drawn with firefox's own dark form colours, which read blue
+     next to the olive palette. draw the box here and keep accent for checked. */
+  input[type="checkbox"] {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    width: 13px !important;
+    height: 13px !important;
+    margin: 0 5px 0 0 !important;
+    padding: 0 !important;
+    border: 1px solid var(--tinter-line) !important;
+    border-radius: 3px !important;
+    background-color: transparent !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: 11px !important;
+  }
+
+  input[type="checkbox"]:checked {
+    border-color: var(--tinter-accent) !important;
+    background-color: var(--tinter-accent) !important;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.5l3 3 6.5-7.5' fill='none' stroke='%23191914' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") !important;
+  }
+
+  @media (prefers-color-scheme: light) {
+    input[type="checkbox"]:checked {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.5l3 3 6.5-7.5' fill='none' stroke='%23f4f3ec' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") !important;
+    }
+  }
+
+  /* message bars sit their icon on a coloured tile, which lands on a purple
+     tint for the info variant. */
+  :root {
+    --message-bar-icon-background-color: transparent !important;
+    --message-bar-icon-container-border-radius-start-start: 6px !important;
+    --message-bar-icon-container-border-radius-end-start: 6px !important;
+  }
+
   /* wide monospace labels push the category list past its column, which gives
      the sidebar a horizontal scrollbar. clip instead of scrolling. */
   #categories,
@@ -127,16 +196,27 @@
     font-size: 12px !important;
     line-height: 1.3 !important;
     /* the row picks up --button-background-color, which is the raised surface
-       here. only the selected row should carry a background. */
+       here. only the selected row keeps a background. */
     --page-nav-button-background-color: transparent !important;
     --page-nav-button-background-color-hover: transparent !important;
     --page-nav-button-background-color-active: transparent !important;
     --page-nav-button-background-color-selected: var(--tinter-selected) !important;
+    /* without a hover bubble the label carries the state: dim at rest, full
+       contrast under the pointer and when selected. */
+    --page-nav-button-text-color: var(--tinter-muted) !important;
     --page-nav-button-text-color-hover: var(--tinter-text) !important;
+    --page-nav-button-text-color-active: var(--tinter-text) !important;
     --page-nav-button-text-color-selected: var(--tinter-text) !important;
+    --icon-color: var(--tinter-muted) !important;
     --page-nav-button-border-radius: 6px !important;
     --page-nav-button-border-radius-focused: 6px !important;
     --page-nav-button-indicator-background-color: transparent !important;
+  }
+
+  /* the row icon is filled from a token, not from color, so it needs the same
+     treatment on the host to follow the pointer. */
+  moz-page-nav-button:hover {
+    --icon-color: var(--tinter-text) !important;
   }
 
   /* firefox fades the nav row background over 150ms. instant instead. */
