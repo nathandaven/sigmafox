@@ -1,107 +1,1024 @@
-/* By Nathan Davenport */
-
-/* ==============================
-    Font Family
-    ============================== */
-
-body {
-  font-family: "SF Mono", monospace !important;
-}
-
-/* ==============================
-    Root Variables
-    ============================== */
+/* sigmafox layout with frog colors and Zed-style tab groups. */
 
 :root {
-  --tab-min-height: 20px !important;
-  --urlbar-container-height: 50px !important;
-  --urlbar-width: 700px !important;
-  --urlbar-height: 26px !important;
-  --toolbarbutton-outer-padding: 0px !important;
+  color-scheme: light dark !important;
+
+  --tinter-bg: light-dark(#f4f3ec, #191914);
+  --tinter-panel: light-dark(#e7e6df, #12120e);
+  --tinter-raised: light-dark(#e7e6df, #1c1c17);
+  --tinter-hover: light-dark(#d4d3ca, #22221b);
+  --tinter-selected: light-dark(#c3c2b8, #323228);
+  --tinter-border: light-dark(#c3c1b6, #2a2a26);
+  --tinter-text: light-dark(#5f5e4e, #bdbd97);
+  --tinter-muted: light-dark(#6c6b5a, #9c9c7d);
+  --tinter-faint: light-dark(#878573, #7c7c63);
+  --tinter-accent: light-dark(#36a166, #e7ff99);
+  --tinter-accent-soft: light-dark(#cedcce, #303321);
+  --tinter-shadow: light-dark(rgba(244, 243, 236, 0.45), rgba(25, 25, 20, 0.45));
+  --tinter-font: "Maple Mono", "Maple Mono NF", monospace;
+  --tinter-mono: "Maple Mono", "Maple Mono NF", monospace;
+
+  --font-family-sans: var(--tinter-font) !important;
+  --font-family-monospace: var(--tinter-mono) !important;
+  --toolbox-background-color: var(--tinter-panel) !important;
+  --toolbox-background-color-inactive: var(--tinter-panel) !important;
+  --toolbox-background-image: none !important;
+  --toolbox-background-gradient: none !important;
+  --toolbox-text-color: var(--tinter-text) !important;
+  --toolbox-text-color-current: var(--tinter-text) !important;
+  --toolbox-text-color-inactive: var(--tinter-muted) !important;
+  --toolbox-bgcolor: var(--tinter-panel) !important;
+  --toolbox-textcolor: var(--tinter-text) !important;
+  --toolbar-background-color: var(--tinter-panel) !important;
+  --toolbar-text-color: var(--tinter-text) !important;
+  --toolbar-bgcolor: var(--tinter-panel) !important;
+  --toolbar-color: var(--tinter-text) !important;
+  --toolbar-field-background-color: var(--tinter-raised) !important;
+  --toolbar-field-text-color: var(--tinter-text) !important;
+  --toolbar-field-text-color-focus: var(--tinter-text) !important;
+  --toolbar-field-border-color: var(--tinter-border) !important;
+  --toolbar-field-border-color-focus: var(--tinter-accent) !important;
+  --toolbarbutton-background-color-hover: var(--tinter-hover) !important;
+  --toolbarbutton-background-color-active: var(--tinter-selected) !important;
+  --toolbarbutton-icon-fill: var(--tinter-muted) !important;
+  --tab-background-color: transparent !important;
+  --tab-background-color-hover: var(--tinter-hover) !important;
+  --tab-background-color-selected: var(--tinter-selected) !important;
+  --tab-text-color: var(--tinter-muted) !important;
+  --tab-text-color-hover: var(--tinter-text) !important;
+  --tab-text-color-selected: var(--tinter-text) !important;
+  --tab-border-color: transparent !important;
+  --tab-border-color-hover: transparent !important;
+  --tab-border-color-selected: transparent !important;
+  --tab-box-shadow-selected: none !important;
+  --tabpanel-background-color: var(--tinter-bg) !important;
+  --chrome-content-separator-color: var(--tinter-border) !important;
+  --sidebar-background-color: var(--tinter-panel) !important;
+  --sidebar-text-color: var(--tinter-text) !important;
+  --sidebar-border-color: var(--tinter-border) !important;
+  --focus-outline-color: var(--tinter-accent) !important;
+  --color-accent-primary: var(--tinter-accent) !important;
+  --arrowpanel-background: var(--tinter-raised) !important;
+  --arrowpanel-color: var(--tinter-text) !important;
+  --arrowpanel-border-color: var(--tinter-border) !important;
+
+  --sidebar-expanded-launcher-width: 242px !important;
+  --overflow-menu-width: 260px !important;
+  --sidebar-divider-image: none !important;
+  --tab-min-height: 24px !important;
+  --tab-margin-block: 0 !important;
+  --tab-margin-block-vertical: 0 !important;
+  --tab-margin-inline-inner: 4px !important;
+  --tab-padding-inline: 6px !important;
+  --tab-padding-inline-vertical: 6px !important;
+  --tab-padding-block-start: 0 !important;
+  --tab-padding-block-end: 0 !important;
+  --tab-border-radius: 2px !important;
+  --tab-group-label-size: 24px !important;
+  --tab-group-label-container-size: 24px !important;
+  --tab-group-label-height: 24px !important;
+  --tab-group-label-padding: 6px !important;
+
+  --urlbar-height: 48px !important;
+  --urlbar-background-color: var(--tinter-raised) !important;
+  --urlbar-background-color-focus: var(--tinter-raised) !important;
+  --urlbar-background-border: 1px solid var(--tinter-border) !important;
+  --urlbar-background-border-focused: 1px solid var(--tinter-accent) !important;
+  --urlbar-background-box-shadow-open: 0 12px 36px var(--tinter-shadow) !important;
+  --urlbarview-border-radius: 8px !important;
 }
 
-/* ==============================
-    Tabs Styling
-    ============================== */
-
-#tabbrowser-tabs[orient="vertical"] {
-  -moz-window-dragging: drag !important;
+:root[uidensity="compact"] {
+  --sidebar-expanded-launcher-width: 242px !important;
 }
 
-.tab-group-label {
-  #tabbrowser-tabs[orient="vertical"] & {
-    height: 15px !important;
-    min-height: auto !important;
-    line-height: 14px !important;
-  }
+:root,
+body {
+  background: var(--tinter-bg) !important;
+  background-image: none !important;
+  color: var(--tinter-text) !important;
+  font-family: var(--tinter-font) !important;
+  text-shadow: none !important;
 }
 
-#tabbrowser-arrowscrollbox-periphery {
+#navigator-toolbox,
+#nav-bar,
+#browser,
+#sidebar-container,
+sidebar-main,
+#vertical-tabs,
+#tabbrowser-tabs,
+.tabbrowser-tab,
+.tab-content,
+.tab-label,
+.tab-group-label,
+#urlbar,
+#urlbar-input,
+toolbarbutton,
+.toolbarbutton-text,
+menu,
+menuitem,
+menupopup,
+panel {
+  font-family: var(--tinter-font) !important;
+}
+
+body::after {
   display: none !important;
 }
 
-/* ==============================
-    Tabbox Positioning & Animation
-    ============================== */
-
-#tabbrowser-tabbox {
-  position: relative;
-  top: -28px; /* 34px */
-  height: 100vh;
-  transition-duration: 50ms;
-  transition-timing-function: ease-in-out;
-  transition-property: top, height;
-  transition-delay: 500ms;
+/* the header and sidebar share a grid column, so they cannot overlap content. */
+body {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  grid-template-rows: 36px minmax(0, 1fr) !important;
 }
 
-#navigator-toolbox:hover ~ #browser > #tabbrowser-tabbox {
-  top: 0px;
-  height: 100;
-  transition-delay: 0ms;
+#navigator-toolbox {
+  position: relative !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  inset: auto !important;
+  z-index: auto !important;
+  box-sizing: border-box !important;
+  width: 0 !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  background: var(--tinter-panel) !important;
+  color: var(--tinter-text) !important;
+  border-right: 1px solid var(--tinter-border) !important;
+  border-bottom: 0 !important;
 }
 
-/* ==============================
-    Hide URL Bar & Center Command Bar
-    ============================== */
-
-#navigator-toolbox:hover ~ #navigator-toolbox > #tabbrowser-tabbox {
-  top: 0px;
-  height: 100%;
+#toolbar-menubar,
+#TabsToolbar,
+#PersonalToolbar,
+#personal-bookmarks,
+#wrapper-personal-bookmarks {
+  display: none !important;
 }
 
+#nav-bar {
+  position: relative !important;
+  inset: 0 !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  max-width: none !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  overflow: hidden !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  background: var(--tinter-panel) !important;
+  color: var(--tinter-text) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#nav-bar-customization-target {
+  min-height: 34px !important;
+  overflow: visible !important;
+}
+
+#nav-bar:has(#urlbar[open]),
+#nav-bar:has(#urlbar[focused]) {
+  overflow: visible !important;
+}
+
+#back-button,
+#forward-button {
+  color: var(--tinter-muted) !important;
+}
+
+/* the command bar stays focusable and lets firefox anchor its own results. */
 #urlbar-container {
-  position: absolute;
-  top: calc(50% - var(--urlbar-width) / 2);
-  left: calc(50% - var(--urlbar-width) / 2);
-  position: fixed;
-  transform: translate(-50%, -50%);
-  width: var(--urlbar-width) !important;
+  position: relative !important;
+  inset: auto !important;
+  z-index: auto !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  width: auto !important;
+  min-width: 160px !important;
+  max-width: none !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  flex: 1 1 160px !important;
+  margin: 0 !important;
+  visibility: visible !important;
+  opacity: 0 !important;
+  translate: none !important;
+  transform: none !important;
+  pointer-events: none !important;
+  background: var(--tinter-raised) !important;
+  border: 1px solid var(--tinter-accent) !important;
+  border-radius: 6px !important;
+}
+
+#urlbar-container:focus-within,
+#urlbar-container:has(#urlbar[open]),
+#urlbar-container:has(#urlbar[focused]) {
+  display: block !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+#urlbar-container[hidden]:is(:focus-within, :has(#urlbar[open]), :has(#urlbar[focused])),
+#urlbar-container[collapsed="true"]:is(:focus-within, :has(#urlbar[open]), :has(#urlbar[focused])) {
+  display: block !important;
+}
+
+#urlbar[hidden]:is([focused], [open]) {
+  display: flex !important;
+}
+
+#urlbar,
+#urlbar .urlbar-input-container {
+  overflow: visible !important;
 }
 
 #urlbar {
-  width: var(--urlbar-width) !important;
-  font-size: 1.5em;
-  padding: 6px;
-  opacity: 0;
-  transform: translate(-500%, -500%);
-  transition: opacity 0ms;
+  --urlbar-height: 48px !important;
+  --urlbar-container-padding-block: 0 !important;
+  --urlbar-margin-inline: 0 !important;
+  --urlbar-input-container-padding: 12px !important;
+  --urlbar-input-container-border-width: 1px !important;
+  --urlbar-input-container-border-width-open: 1px !important;
+  --urlbar-input-growth-open-inline: 0 !important;
+  --urlbar-input-growth-open-block: 0 !important;
+  --urlbar-background-overhang-open: 0 !important;
+  --urlbar-border-radius: 8px !important;
+  --urlbar-background-border-radius: 8px !important;
+  --urlbarview-border-radius: 8px !important;
+  --urlbar-background-color: var(--tinter-raised) !important;
+  --urlbar-background-color-focus: var(--tinter-raised) !important;
+  --urlbar-background-border: 1px solid var(--tinter-border) !important;
+  --urlbar-background-border-focused: 1px solid var(--tinter-accent) !important;
+  --urlbar-input-container-border: 1px solid var(--tinter-border) !important;
+  --urlbar-input-container-outline-open: none !important;
+  --urlbar-input-container-outline-open-focused: none !important;
+  display: flex !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 48px !important;
+  transform: none !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--tinter-text) !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-family: var(--tinter-mono) !important;
+  font-size: 13px !important;
 }
 
-/* ==============================
-    URL Bar Open State
-    ============================== */
-
-#urlbar[open=""] {
-  display: flex;
-  opacity: 1;
-  transform: translate(0%, 0%); /* hacky af but works */
-  transition: opacity 0ms;
+#urlbar .urlbar-background {
+  background: var(--tinter-raised) !important;
+  border: 1px solid var(--tinter-border) !important;
+  border-radius: 8px 8px 0 0 !important;
 }
 
-/* ==============================
-    Super Mega Focus Mode when hiding sidebar
-    ============================== */
+#urlbar:is([focused], [open]) .urlbar-background {
+  border-color: var(--tinter-accent) !important;
+}
 
-#sidebar-main:not([sidebar-launcher-expanded]) {
+#urlbar .urlbar-input-container {
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 12px !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+}
+
+#urlbar .urlbar-input-box {
+  display: flex !important;
+  flex: 1 !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  height: 46px !important;
+}
+
+#urlbar-input {
+  display: block !important;
+  flex: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  background: var(--tinter-panel) !important;
+  color: var(--tinter-text) !important;
+  caret-color: var(--tinter-accent) !important;
+  font-family: var(--tinter-mono) !important;
+  font-size: 13px !important;
+  line-height: 46px !important;
+  border: 1px solid var(--tinter-border) !important;
+  border-radius: 6px !important;
+  outline: 0 !important;
+}
+
+#urlbar-input:focus {
+  border-color: var(--tinter-accent) !important;
+}
+
+#urlbar-input::placeholder {
+  color: var(--tinter-muted) !important;
+  opacity: 1 !important;
+}
+
+#urlbar-input::selection {
+  background: var(--tinter-accent-soft) !important;
+  color: var(--tinter-text) !important;
+}
+
+#urlbarView,
+#urlbar-results,
+#urlbarView-results {
+  background: var(--tinter-raised) !important;
+  color: var(--tinter-text) !important;
+  border-color: var(--tinter-border) !important;
+}
+
+.urlbarView:popover-open {
+  position: fixed !important;
+  inset: auto !important;
+  position-anchor: --urlbar-anchor !important;
+  position-area: block-end center !important;
+  inset-inline: 0 !important;
+  justify-self: stretch !important;
+  width: auto !important;
+  max-width: min(640px, calc(100vw - 48px)) !important;
+  max-height: calc(100vh - 96px) !important;
+  margin: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  background: var(--tinter-raised) !important;
+  border: 1px solid var(--tinter-border) !important;
+  border-top: 0 !important;
+  border-radius: 0 0 8px 8px !important;
+  box-shadow: 0 12px 36px var(--tinter-shadow) !important;
+  --urlbarview-margin-inline: 0 !important;
+  --urlbarview-margin-block: 0 !important;
+  --urlbarview-results-padding: 0 !important;
+  --urlbarview-row-gutter: 0 !important;
+  --urlbar-inner-border-radius: 0 !important;
+  --urlbarview-row-padding-block: 6px !important;
+  --urlbarview-row-padding-inline: 10px !important;
+  --urlbarview-row-min-height: 32px !important;
+  --urlbarview-background-color-hover: var(--tinter-hover) !important;
+  --urlbarview-text-color-hover: var(--tinter-text) !important;
+  --urlbarview-background-color-selected: var(--tinter-selected) !important;
+  --urlbarview-text-color-selected: var(--tinter-text) !important;
+  --urlbarview-text-color-action: var(--tinter-accent) !important;
+  --urlbarview-text-color-secondary: var(--tinter-muted) !important;
+  --urlbarview-separator-color: var(--tinter-border) !important;
+  --urlbarview-small-font-size: 11px !important;
+}
+
+.urlbarView-row {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 32px !important;
+  padding: 6px 10px !important;
+  background: transparent !important;
+  color: var(--tinter-text) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--tinter-border) !important;
+  border-radius: 0 !important;
+  font-family: var(--tinter-font) !important;
+  font-size: 12px !important;
+}
+
+.urlbarView-row:last-child {
+  border-bottom: 0 !important;
+}
+
+.urlbarView-row:hover {
+  background: var(--tinter-hover) !important;
+  color: var(--tinter-text) !important;
+}
+
+.urlbarView-row[selected] {
+  background: var(--tinter-selected) !important;
+  color: var(--tinter-text) !important;
+}
+
+.urlbarView-row-inner {
+  padding-inline: 0 !important;
+}
+
+.urlbarView-results {
+  padding-block: 0 !important;
+}
+
+.urlbarView-title {
+  color: var(--tinter-text) !important;
+  font-weight: 450 !important;
+}
+
+.urlbarView-url,
+.urlbarView-explanation {
+  color: var(--tinter-accent) !important;
+  font-size: 11px !important;
+}
+
+.urlbarView-favicon,
+.urlbarView-type-icon {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+.urlbarView-row[label] {
+  color: var(--tinter-muted) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.search-one-offs {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 6px 10px !important;
+  background: var(--tinter-panel) !important;
+  color: var(--tinter-muted) !important;
+  border-top: 1px solid var(--tinter-border) !important;
+  font-family: var(--tinter-font) !important;
+  font-size: 11px !important;
+}
+
+#browser {
+  display: contents !important;
+}
+
+#browser > * {
+  grid-column: 2 !important;
+  grid-row: 1 / span 2 !important;
+}
+
+#browser > #sidebar-container,
+#browser > #sidebar-box,
+#browser > #sidebar-launcher-splitter,
+#browser > #sidebar-splitter {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+}
+
+#browser > #sidebar-launcher-splitter,
+#browser > #sidebar-splitter {
+  justify-self: end !important;
+}
+
+#browser > #sidebar-box[sidebarcommand="viewCustomizeSidebar"] {
+  width: var(--sidebar-expanded-launcher-width) !important;
+  max-width: var(--sidebar-expanded-launcher-width) !important;
+}
+
+#sidebar-container:not([sidebar-launcher-expanded]) {
   display: none !important;
+}
+
+body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded])) #navigator-toolbox {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded])) #nav-bar {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded])) #urlbar-container {
+  visibility: visible !important;
+}
+
+body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded])) #tabbrowser-tabbox {
+  grid-column: 1 / -1 !important;
+}
+
+body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded])) #sidebar-launcher-splitter,
+body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded])) #sidebar-splitter {
+  display: none !important;
+}
+
+#tabbrowser-tabbox {
+  position: relative !important;
+  inset: auto !important;
+  z-index: auto !important;
+  grid-column: 2 !important;
+  grid-row: 1 / span 2 !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserContainer {
+  background: var(--tinter-bg) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#sidebar-header {
+  display: none !important;
+}
+
+#sidebar-panel-header {
+  padding: 4px 8px !important;
+  background: var(--tinter-panel) !important;
+  color: var(--tinter-text) !important;
+  border-bottom: 1px solid var(--tinter-border) !important;
+}
+
+#browser > #sidebar-container {
+  position: relative !important;
+  min-width: 100px !important;
+  border-top: 1px solid var(--tinter-border) !important;
+  border-inline-end: 1px solid var(--tinter-border) !important;
+}
+
+#sidebar-container,
+#sidebar-main {
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  background: var(--tinter-panel) !important;
+  color: var(--tinter-text) !important;
+  border: 0 !important;
+  border-inline-end: 1px solid var(--tinter-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#sidebar-container[sidebar-positionend],
+#sidebar-main[sidebar-positionend] {
+  border-inline-end: 0 !important;
+  border-inline-start: 1px solid var(--tinter-border) !important;
+}
+
+sidebar-main {
+  width: 100% !important;
+  min-width: 0 !important;
+  background: var(--tinter-panel) !important;
+  color: var(--tinter-text) !important;
+  --space-medium: 4px !important;
+  --space-small: 0 !important;
+  --space-xxsmall: 0 !important;
+  --sidebar-launcher-button-padding-inline: 2px !important;
+  --icon-size: 12px !important;
+  --icon-size-small: 12px !important;
+  --button-font-size: 0 !important;
+  --button-font-size-small: 0 !important;
+  --button-font-size-large: 0 !important;
+  --button-size-icon: 24px !important;
+  --button-min-height: 24px !important;
+  --button-padding-icon: 6px !important;
+  --button-outer-padding-inline: 2px !important;
+  --button-outer-padding-block: 0 !important;
+  --button-background-color: transparent !important;
+  --button-background-color-hover: var(--tinter-hover) !important;
+  --button-background-color-active: var(--tinter-selected) !important;
+  --button-background-color-ghost: transparent !important;
+  --button-background-color-ghost-hover: var(--tinter-hover) !important;
+  --button-background-color-ghost-active: var(--tinter-selected) !important;
+  --button-icon-fill: var(--tinter-muted) !important;
+  --button-icon-stroke: var(--tinter-muted) !important;
+  --button-text-color: var(--tinter-muted) !important;
+  --button-text-color-hover: var(--tinter-text) !important;
+  --button-text-color-active: var(--tinter-text) !important;
+}
+
+#vertical-tabs {
+  flex-grow: 1 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: 4px 0 4px !important;
+  background: var(--tinter-panel) !important;
+  border-bottom: 1px solid var(--tinter-border) !important;
+  color: var(--tinter-text) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] {
+  gap: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab,
+#tabbrowser-tabs[orient="vertical"] tab-group > .tabbrowser-tab {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 24px !important;
+  margin-inline: 0 !important;
+  padding-block: 0 !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab > .tab-stack {
+  width: 100% !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-background {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected], [multiselected]) {
+  background: var(--tinter-hover) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-background:is([selected], [multiselected]) {
+  background: var(--tinter-selected) !important;
+  box-shadow: none !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-content {
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 24px !important;
+  padding: 0 6px !important;
+  color: var(--tinter-muted) !important;
+  font-family: var(--tinter-font) !important;
+  font-size: 12px !important;
+  font-weight: 450 !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:is([selected], [multiselected]) .tab-content,
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:hover .tab-content {
+  color: var(--tinter-text) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-label-container {
+  flex: 1 !important;
+  min-width: 0 !important;
+  mask-image: none !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-label {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] :is(.tab-throbber, .tab-icon-pending, .tab-icon-image, .tab-sharing-icon-overlay, .tab-icon-overlay) {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-icon-image {
+  flex: 0 0 12px !important;
+  width: 12px !important;
+  height: 12px !important;
+  margin-inline-end: 6px !important;
+  opacity: 0.72 !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:is([selected], :hover) .tab-icon-image {
+  opacity: 1 !important;
+}
+
+/* close buttons take no space until the row is hovered. */
+#tabbrowser-tabs[orient="vertical"] .tab-close-button {
+  display: none !important;
+  position: static !important;
+  inset: auto !important;
+  flex: 0 0 14px !important;
+  box-sizing: border-box !important;
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 2px 0 4px !important;
+  padding: 1px !important;
+  background: none !important;
+  color: var(--tinter-muted) !important;
+  fill: var(--tinter-muted) !important;
+  box-shadow: none !important;
+  opacity: 0.8 !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:hover .tab-close-button {
+  display: block !important;
+}
+
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-label-container {
+  display: block !important;
+}
+
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tabbrowser-tab:not([pinned]) {
+  width: 100% !important;
+}
+
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) #vertical-tabs-newtab-button > .toolbarbutton-text {
+  display: block !important;
+}
+
+/* grouped tabs sit below their folder with one continuous Zed-style guide. */
+#tabbrowser-tabs[orient="vertical"] tab-group:not([collapsed]) > .tabbrowser-tab > .tab-stack > .tab-background {
+  margin-inline-start: 0 !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] tab-group:not([collapsed]) > .tabbrowser-tab .tab-content {
+  padding-inline-start: 20px !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] tab-group:not([collapsed]) > .tabbrowser-tab > .tab-stack > .tab-background::before {
+  content: "" !important;
+  position: absolute !important;
+  inset-block: -1px !important;
+  inset-inline-start: 12px !important;
+  width: 1px !important;
+  background: var(--tinter-border) !important;
+  pointer-events: none !important;
+}
+
+/* tab groups read as folder rows in the Zed project panel. */
+#tabbrowser-tabs[orient="vertical"] .tab-group-line,
+#tabbrowser-tabs[orient="vertical"] .tab-group-label-container::after,
+#tabbrowser-tabs[orient="vertical"] .tab-group-overflow-count-container::after {
+  display: none !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] tab-group > .tab-group-label-container {
+  display: flex !important;
+  contain: none !important;
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] tab-group:not(:first-of-type) > .tab-group-label-container {
+  margin-top: 4px !important;
+  padding-top: 4px !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-group-label-hover-highlight {
+  flex: 1 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-group-label-hover-highlight:hover {
+  background: var(--tinter-hover) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-group-label {
+  box-sizing: border-box !important;
+  flex: 1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 24px !important;
+  min-width: 0 !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  color: var(--tinter-text) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--tinter-font) !important;
+  font-size: 12px !important;
+  font-weight: 450 !important;
+  line-height: 24px !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+  text-transform: none !important;
+  text-overflow: ellipsis !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-group-label::before {
+  content: "" !important;
+  display: inline-block !important;
+  box-sizing: border-box !important;
+  width: 5px !important;
+  height: 5px !important;
+  margin-inline-end: 9px !important;
+  background: none !important;
+  border-right: 1.5px solid var(--tinter-muted) !important;
+  border-bottom: 1.5px solid var(--tinter-muted) !important;
+  border-radius: 0 !important;
+  transform: translateY(-2px) rotate(45deg) !important;
+  vertical-align: middle !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] tab-group[collapsed] .tab-group-label {
+  color: var(--tinter-muted) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] tab-group[collapsed] .tab-group-label::before {
+  transform: translateY(0) rotate(-45deg) !important;
+}
+
+#tabbrowser-arrowscrollbox[orient="vertical"] > #tabbrowser-arrowscrollbox-periphery > #tabs-newtab-button {
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 6px !important;
+  background: transparent !important;
+  color: var(--tinter-muted) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-family: var(--tinter-font) !important;
+  font-size: 12px !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] > #vertical-tabs-newtab-button {
+  display: none !important;
+}
+
+#tabs-newtab-button > .toolbarbutton-text,
+#vertical-tabs-newtab-button > .toolbarbutton-text {
+  margin: 0 !important;
+  padding: 0 0 0 6px !important;
+}
+
+#new-tab-button:hover,
+#tabs-newtab-button:hover,
+#vertical-tabs-newtab-button:hover {
+  background: var(--tinter-hover) !important;
+  color: var(--tinter-text) !important;
+}
+
+#vertical-pinned-tabs-splitter {
+  min-height: 1px !important;
+  margin: 4px 0 !important;
+  background: var(--tinter-border) !important;
+  border: 0 !important;
+}
+
+#tabbrowser-arrowscrollbox[orient="vertical"]::part(scrollbox),
+#pinned-tabs-container[orient="vertical"]::part(scrollbox) {
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--tinter-faint) transparent !important;
+}
+
+#tabbrowser-arrowscrollbox[orient="vertical"]::part(scrollbutton-up),
+#tabbrowser-arrowscrollbox[orient="vertical"]::part(scrollbutton-down) {
+  display: none !important;
+}
+
+menupopup,
+panel,
+.panel-arrowcontent {
+  appearance: none !important;
+  box-sizing: border-box !important;
+  max-width: var(--overflow-menu-width) !important;
+  background: var(--tinter-raised) !important;
+  color: var(--tinter-text) !important;
+  border: 1px solid var(--tinter-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 12px 36px var(--tinter-shadow) !important;
+  font-family: var(--tinter-font) !important;
+}
+
+menupopup {
+  min-width: 180px !important;
+}
+
+.panel-arrowcontent {
+  padding: 4px !important;
+}
+
+.panel-arrowcontainer {
+  display: none !important;
+}
+
+#appMenu-popup,
+#widget-overflow,
+#unified-extensions-panel {
+  --menu-panel-width: var(--overflow-menu-width) !important;
+  --menu-panel-width-wide: var(--overflow-menu-width) !important;
+  --panel-width: var(--overflow-menu-width) !important;
+  width: var(--overflow-menu-width) !important;
+  max-width: var(--overflow-menu-width) !important;
+}
+
+#appMenu-popup panelview,
+#widget-overflow panelview,
+#unified-extensions-panel panelview {
+  min-width: var(--overflow-menu-width) !important;
+  max-width: var(--overflow-menu-width) !important;
+}
+
+#appMenu-popup .panel-subview-body,
+#widget-overflow .panel-subview-body {
+  padding: 4px !important;
+}
+
+menuitem,
+.subviewbutton,
+#widget-overflow-list > toolbarbutton,
+#widget-overflow-fixed-list > toolbarbutton {
+  box-sizing: border-box !important;
+  min-height: 28px !important;
+  max-height: 32px !important;
+  margin: 1px 0 !important;
+  padding: 4px 8px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  color: var(--tinter-text) !important;
+  font-family: var(--tinter-font) !important;
+  font-size: 12px !important;
+}
+
+#appMenu-fxa-status2,
+#appMenu-fxa-sign-in-promo,
+#appMenu-update-banner,
+.addon-banner-item {
+  max-height: none !important;
+}
+
+.menu-text,
+.menu-label,
+.toolbarbutton-text {
+  overflow: hidden !important;
+  color: var(--tinter-text) !important;
+  font-family: var(--tinter-font) !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.menu-accel,
+.menu-iconic-accel {
+  color: var(--tinter-muted) !important;
+  font-size: 10px !important;
+}
+
+.menuitem-iconic > .menu-iconic-icon,
+.subviewbutton > .toolbarbutton-icon {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+menuitem:hover,
+menuitem[_moz-menuactive="true"],
+.subviewbutton:hover,
+.subviewbutton[_moz-menuactive="true"],
+#widget-overflow-list > toolbarbutton:hover,
+#widget-overflow-fixed-list > toolbarbutton:hover {
+  background: var(--tinter-selected) !important;
+  color: var(--tinter-text) !important;
+}
+
+menuseparator {
+  min-height: 1px !important;
+  margin: 4px 8px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--tinter-border) !important;
+}
+
+toolbarbutton:hover {
+  background: var(--tinter-hover) !important;
+  color: var(--tinter-text) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #urlbar-container,
+  #tabbrowser-tabs[orient="vertical"] .tab-background,
+  #tabbrowser-tabs[orient="vertical"] .tab-content,
+  #tabbrowser-tabs[orient="vertical"] .tab-group-label::before {
+    transition: opacity 120ms ease, transform 120ms ease, background-color 120ms ease, color 120ms ease !important;
+  }
 }
