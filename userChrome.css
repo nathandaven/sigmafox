@@ -9,6 +9,7 @@
   --tinter-hover: light-dark(#d4d3ca, #22221b);
   --tinter-selected: light-dark(#c3c2b8, #323228);
   --tinter-border: light-dark(#c3c1b6, #2a2a26);
+  --tinter-line: light-dark(#a9a793, #5b5b4b);
   --tinter-text: light-dark(#5f5e4e, #bdbd97);
   --tinter-muted: light-dark(#6c6b5a, #9c9c7d);
   --tinter-faint: light-dark(#878573, #7c7c63);
@@ -41,6 +42,7 @@
   --toolbarbutton-background-color-hover: var(--tinter-hover) !important;
   --toolbarbutton-background-color-active: var(--tinter-selected) !important;
   --toolbarbutton-icon-fill: var(--tinter-muted) !important;
+  --toolbarbutton-border-radius: 6px !important;
   --tab-background-color: transparent !important;
   --tab-background-color-hover: var(--tinter-hover) !important;
   --tab-background-color-selected: var(--tinter-selected) !important;
@@ -63,7 +65,7 @@
   --arrowpanel-border-color: var(--tinter-border) !important;
 
   --sidebar-expanded-launcher-width: 242px !important;
-  --overflow-menu-width: 260px !important;
+  --overflow-menu-width: 272px !important;
   --sidebar-divider-image: none !important;
   --tab-min-height: 24px !important;
   --tab-margin-block: 0 !important;
@@ -297,8 +299,8 @@ body {
    bottom half, so the seam between them stays borderless. */
 #urlbar > .urlbar-background {
   inset: 0 !important;
-  background: var(--tinter-raised) !important;
-  border: 1px solid var(--tinter-border) !important;
+  background: var(--tinter-panel) !important;
+  border: 1px solid var(--tinter-line) !important;
   border-radius: 10px !important;
   box-shadow: none !important;
   outline: 0 !important;
@@ -307,7 +309,7 @@ body {
 #urlbar[popover-open] > .urlbar-background {
   inset-block: 0 !important;
   border-radius: 10px 10px 0 0 !important;
-  border: 1px solid var(--tinter-border) !important;
+  border: 1px solid var(--tinter-line) !important;
   border-bottom: 0 !important;
   box-shadow: none !important;
   clip-path: none !important;
@@ -395,17 +397,13 @@ body {
   padding: 0 !important;
   overflow: hidden !important;
   overscroll-behavior: contain !important;
-  background: var(--tinter-raised) !important;
+  background: var(--tinter-panel) !important;
   color: var(--tinter-text) !important;
-  border: 1px solid var(--tinter-border) !important;
-  border-top: 0 !important;
+  border: 1px solid var(--tinter-line) !important;
+  border-top: 1px solid var(--tinter-line) !important;
   border-radius: 0 0 10px 10px !important;
   box-shadow: 0 18px 44px var(--tinter-shadow) !important;
   font-family: var(--tinter-mono) !important;
-}
-
-#urlbar[open] > .urlbarView > .urlbarView-results {
-  border-top: 0 !important;
 }
 
 .urlbarView-results {
@@ -507,10 +505,16 @@ body {
   padding-inline-end: 4px !important;
 }
 
+/* firefox sizes the row menu button to a 24px min-height, which pushes the
+   whole row from 28px to 30px while it is selected and nudges everything below
+   it. pin the button box so a selected row keeps its height. */
 .urlbarView-button {
+  box-sizing: border-box !important;
   width: 20px !important;
   height: 20px !important;
   min-width: 20px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
   padding: 3px !important;
   border: 0 !important;
   border-radius: 4px !important;
@@ -635,7 +639,7 @@ body {
   min-height: 30px !important;
   margin: 0 !important;
   padding: 0 10px !important;
-  background: var(--tinter-raised) !important;
+  background: var(--tinter-panel) !important;
   color: var(--tinter-faint) !important;
   border-top: 1px solid var(--tinter-border) !important;
   font-family: var(--tinter-mono) !important;
@@ -736,6 +740,11 @@ body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar
 }
 
 #sidebar-header {
+  display: none !important;
+}
+
+/* the pin-tabs onboarding card is marketing with emoji, not part of the theme. */
+#drag-to-pin-promo-card {
   display: none !important;
 }
 
@@ -1092,18 +1101,38 @@ sidebar-main {
   display: none !important;
 }
 
+/* popups paint through their content part, and macos otherwise draws the menu
+   itself with the system material, which picks up the wallpaper tint. */
 menupopup,
 panel,
 .panel-arrowcontent {
   appearance: none !important;
+  -moz-default-appearance: none !important;
   box-sizing: border-box !important;
   max-width: var(--overflow-menu-width) !important;
-  background: var(--tinter-raised) !important;
+  background: var(--tinter-panel) !important;
   color: var(--tinter-text) !important;
-  border: 1px solid var(--tinter-border) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 12px 36px var(--tinter-shadow) !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
   font-family: var(--tinter-font) !important;
+  --panel-background-color: var(--tinter-panel) !important;
+  --panel-text-color: var(--tinter-text) !important;
+  --panel-border-color: var(--tinter-line) !important;
+  --panel-border-radius: 10px !important;
+  --panel-padding: 4px !important;
+  --panel-box-shadow: none !important;
+  --panel-box-shadow-margin: 0px !important;
+}
+
+menupopup::part(content),
+panel::part(content) {
+  background: var(--tinter-panel) !important;
+  color: var(--tinter-text) !important;
+  border: 1px solid var(--tinter-line) !important;
+  border-radius: 10px !important;
+  padding: 4px !important;
+  box-shadow: 0 16px 40px var(--tinter-shadow) !important;
 }
 
 menupopup {
@@ -1145,22 +1174,171 @@ menuitem,
 #widget-overflow-list > toolbarbutton,
 #widget-overflow-fixed-list > toolbarbutton {
   box-sizing: border-box !important;
-  min-height: 28px !important;
-  max-height: 32px !important;
-  margin: 1px 0 !important;
-  padding: 4px 8px !important;
+  min-height: 22px !important;
+  max-height: 24px !important;
+  margin: 0 !important;
+  padding: 1px 8px !important;
   border: 0 !important;
-  border-radius: 4px !important;
+  border-radius: 5px !important;
   color: var(--tinter-text) !important;
   font-family: var(--tinter-font) !important;
   font-size: 12px !important;
 }
 
-#appMenu-fxa-status2,
-#appMenu-fxa-sign-in-promo,
 #appMenu-update-banner,
 .addon-banner-item {
   max-height: none !important;
+}
+
+/* the account promo card is marketing and the status row collapses to an empty
+   gap once it is gone. its divider would then be the first thing in the menu.
+   sign-in stays reachable from settings. */
+#appMenu-fxa-sign-in-promo,
+#appMenu-fxa-status2,
+#appMenu-fxa-separator {
+  display: none !important;
+}
+
+#appMenu-create-profile-button,
+#appMenu-profiles-button {
+  color: var(--tinter-text) !important;
+}
+
+/* firefox paints panel separators as a padded slab. zed draws a hairline that
+   runs the full width. */
+toolbarseparator {
+  box-sizing: border-box !important;
+  height: 1px !important;
+  min-height: 1px !important;
+  max-height: 1px !important;
+  margin: 4px 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--tinter-border) !important;
+}
+
+/* firefox pins a subview to the height of the menu it opened from so the panel
+   does not jump while navigating. our menu is short, so that leaves a block of
+   empty background under a short submenu. let a subview shrink to its content.
+   the max-height firefox sets still caps a long one and scrolls its body. */
+#appMenu-popup .panel-viewcontainer,
+#appMenu-popup .PanelUI-subView {
+  min-height: 0 !important;
+}
+
+/* the subview body pads its children, so pull the rule back out to the panel
+   edge and let the separator span the full width. */
+#appMenu-popup .panel-subview-body > toolbarseparator {
+  margin-inline: -4px !important;
+}
+
+/* group headings read like the section labels in the address bar. */
+#appMenu-popup .subview-subheader {
+  margin: 0 !important;
+  padding: 4px 0 2px !important;
+  color: var(--tinter-faint) !important;
+  font-family: var(--tinter-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+
+/* zed menus are text only, so the leading icon gutter goes away and every
+   label starts at the same inset. the zoom buttons and the back arrow keep
+   theirs. */
+#appMenu-popup
+  .subviewbutton:not([id^="appMenu-zoom"]):not(.subviewbutton-back)
+  > .toolbarbutton-icon {
+  display: none !important;
+}
+
+/* submenu header: one short row with the back arrow, not a tall banner. */
+#appMenu-popup .panel-header {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+}
+
+#appMenu-popup .panel-header > h1 {
+  margin: 0 !important;
+  color: var(--tinter-text) !important;
+  font-family: var(--tinter-font) !important;
+  font-size: 12px !important;
+  font-weight: 450 !important;
+  text-align: start !important;
+}
+
+#appMenu-popup .subviewbutton-back {
+  box-sizing: border-box !important;
+  width: 20px !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  margin: 0 4px 0 0 !important;
+  padding: 3px !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  -moz-context-properties: fill !important;
+  fill: var(--tinter-muted) !important;
+}
+
+#appMenu-popup .subviewbutton-back:hover {
+  background: var(--tinter-hover) !important;
+  fill: var(--tinter-text) !important;
+}
+
+/* the device-switch and account cards are marketing panels, not menu rows. */
+#appMenu-popup moz-promo {
+  display: none !important;
+}
+
+/* the zoom row is a row of icon buttons, not a slider resting on the edge. */
+#appMenu-zoom-controls {
+  box-sizing: border-box !important;
+  min-height: 22px !important;
+  margin: 0 !important;
+  padding: 1px 8px !important;
+}
+
+#appMenu-zoom-controls > .toolbarbutton-text {
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--tinter-muted) !important;
+  font-size: 11px !important;
+}
+
+#appMenu-zoom-controls > toolbarbutton {
+  box-sizing: border-box !important;
+  width: 20px !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  padding: 4px !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  -moz-context-properties: fill !important;
+  fill: var(--tinter-muted) !important;
+}
+
+#appMenu-zoom-controls > toolbarbutton:hover > .toolbarbutton-icon {
+  fill: var(--tinter-text) !important;
+}
+
+#appMenu-zoom-controls > #appMenu-zoomReset-button2 {
+  width: auto !important;
+  min-width: 44px !important;
+  margin-inline: 2px !important;
+  padding: 0 6px !important;
+  background: transparent !important;
+  color: var(--tinter-text) !important;
+  font-size: 11px !important;
 }
 
 .menu-text,
@@ -1175,8 +1353,10 @@ menuitem,
 
 .menu-accel,
 .menu-iconic-accel {
-  color: var(--tinter-muted) !important;
-  font-size: 10px !important;
+  margin-inline-start: 12px !important;
+  color: var(--tinter-faint) !important;
+  font-family: var(--tinter-mono) !important;
+  font-size: 11px !important;
 }
 
 .menuitem-iconic > .menu-iconic-icon,
@@ -1197,16 +1377,46 @@ menuitem[_moz-menuactive="true"],
 
 menuseparator {
   min-height: 1px !important;
-  margin: 4px 8px !important;
+  margin: 4px 0 !important;
   padding: 0 !important;
   background: transparent !important;
   border: 0 !important;
   border-top: 1px solid var(--tinter-border) !important;
 }
 
+/* zed's toolbar buttons are rounded squares, not circles. */
+#nav-bar toolbarbutton,
+#navigator-toolbox toolbarbutton:not(.tab-close-button),
+#PanelUI-menu-button,
+#unified-extensions-button {
+  border-radius: 6px !important;
+}
+
 toolbarbutton:hover {
   background: var(--tinter-hover) !important;
   color: var(--tinter-text) !important;
+}
+
+/* hover tooltips: one dark chip with the label, the shortcut dimmed after it. */
+tooltip {
+  appearance: none !important;
+  box-sizing: border-box !important;
+  max-width: 320px !important;
+  margin: 0 !important;
+  padding: 2px 0 !important;
+  background: var(--tinter-raised) !important;
+  color: var(--tinter-text) !important;
+  border: 1px solid var(--tinter-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 28px var(--tinter-shadow) !important;
+}
+
+tooltip > label {
+  margin: 0 !important;
+  padding: 3px 10px !important;
+  color: var(--tinter-text) !important;
+  font-family: var(--tinter-mono) !important;
+  font-size: 11px !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {
