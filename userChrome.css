@@ -79,12 +79,12 @@
   --tab-group-label-height: 24px !important;
   --tab-group-label-padding: 6px !important;
 
-  --urlbar-height: 48px !important;
+  --urlbar-height: 40px !important;
   --urlbar-background-color: var(--tinter-raised) !important;
   --urlbar-background-color-focus: var(--tinter-raised) !important;
   --urlbar-background-border: 1px solid var(--tinter-border) !important;
   --urlbar-background-border-focused: 1px solid var(--tinter-accent) !important;
-  --urlbar-background-box-shadow-open: 0 12px 36px var(--tinter-shadow) !important;
+  --urlbar-background-box-shadow-open: 0 18px 44px var(--tinter-shadow) !important;
   --urlbarview-border-radius: 8px !important;
 }
 
@@ -139,7 +139,9 @@ body {
   grid-column: 1 !important;
   grid-row: 1 !important;
   inset: auto !important;
-  z-index: auto !important;
+  /* keeps the floating command bar above the page, which paints later in the
+     grid and would otherwise cover the input. */
+  z-index: 100 !important;
   box-sizing: border-box !important;
   width: 0 !important;
   min-width: 100% !important;
@@ -198,36 +200,29 @@ body {
   color: var(--tinter-muted) !important;
 }
 
-/* the command bar stays focusable and lets firefox anchor its own results. */
+/* the command bar floats over the page. the container stays in the toolbar so
+   firefox can anchor its results to the input, and is pulled out of the flow. */
 #urlbar-container {
-  position: relative !important;
-  inset: auto !important;
-  z-index: auto !important;
+  position: fixed !important;
+  inset: calc(20% - 20px) 0 auto !important;
+  z-index: 100002 !important;
   box-sizing: border-box !important;
   display: block !important;
-  width: auto !important;
-  min-width: 160px !important;
-  max-width: none !important;
-  height: 48px !important;
-  min-height: 48px !important;
-  flex: 1 1 160px !important;
-  margin: 0 !important;
+  width: min(680px, calc(100vw - 40px)) !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: none !important;
+  flex: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
   visibility: visible !important;
   opacity: 0 !important;
   translate: none !important;
   transform: none !important;
   pointer-events: none !important;
-  background: var(--tinter-raised) !important;
-  border: 1px solid var(--tinter-accent) !important;
-  border-radius: 6px !important;
 }
 
-#urlbar-container:focus-within,
-#urlbar-container:has(#urlbar[open]),
-#urlbar-container:has(#urlbar[focused]) {
-  display: block !important;
-  height: 48px !important;
-  min-height: 48px !important;
+#urlbar-container:is(:focus-within, :has(#urlbar[open]), :has(#urlbar[focused])) {
   opacity: 1 !important;
   pointer-events: auto !important;
 }
@@ -241,38 +236,55 @@ body {
   display: flex !important;
 }
 
-#urlbar,
-#urlbar .urlbar-input-container {
-  overflow: visible !important;
-}
-
+/* tokens shared by the input and the results, which inherits them as a child of
+   the urlbar. the view keeps firefox's anchor positioning so it stays glued to
+   the input at any window size. */
 #urlbar {
-  --urlbar-height: 48px !important;
-  --urlbar-container-padding-block: 0 !important;
-  --urlbar-margin-inline: 0 !important;
-  --urlbar-input-container-padding: 12px !important;
-  --urlbar-input-container-border-width: 1px !important;
-  --urlbar-input-container-border-width-open: 1px !important;
-  --urlbar-input-growth-open-inline: 0 !important;
-  --urlbar-input-growth-open-block: 0 !important;
-  --urlbar-background-overhang-open: 0 !important;
-  --urlbar-border-radius: 8px !important;
-  --urlbar-background-border-radius: 8px !important;
-  --urlbarview-border-radius: 8px !important;
-  --urlbar-background-color: var(--tinter-raised) !important;
-  --urlbar-background-color-focus: var(--tinter-raised) !important;
-  --urlbar-background-border: 1px solid var(--tinter-border) !important;
-  --urlbar-background-border-focused: 1px solid var(--tinter-accent) !important;
-  --urlbar-input-container-border: 1px solid var(--tinter-border) !important;
-  --urlbar-input-container-outline-open: none !important;
-  --urlbar-input-container-outline-open-focused: none !important;
+  --urlbar-height: 40px;
+  --urlbar-border-radius: 8px;
+  --urlbar-background-border-radius: 8px;
+  --urlbarview-border-radius: 8px;
+  --urlbar-inner-border-radius: 4px;
+  --urlbar-input-container-padding: 10px;
+  --urlbar-input-container-border: 0;
+  --urlbar-input-container-border-width: 0;
+  --urlbar-input-container-border-width-open: 0;
+  --urlbar-input-container-outline-open: none;
+  --urlbar-input-container-outline-open-focused: none;
+  --urlbar-input-growth-open-inline: 0px;
+  --urlbar-input-growth-open-block: 0px;
+  --urlbar-background-overhang-open: 0px;
+  --urlbar-margin-inline: 0px;
+  --urlbar-background-color: var(--tinter-raised);
+  --urlbar-background-color-focus: var(--tinter-raised);
+  --urlbar-background-border: 1px solid var(--tinter-border);
+  --urlbar-background-border-open: 1px solid var(--tinter-border);
+  --urlbar-background-border-focused: 1px solid var(--tinter-accent);
+  --urlbar-background-outline-focused: none;
+  --urlbarview-results-padding: 4px;
+  --urlbarview-margin-block: 0px;
+  --urlbarview-margin-inline: 0px;
+  --urlbarview-row-gutter: 0px;
+  --urlbarview-row-padding-block: 2px;
+  --urlbarview-row-padding-inline: 6px;
+  --urlbarview-row-min-height: 26px;
+  --urlbarview-row-inner-min-height: 22px;
+  --urlbarview-favicon-size: 14px;
+  --urlbarview-small-font-size: 11px;
+  --urlbarview-labeled-row-margin-top: 20px;
+  --urlbarview-labeled-row-label-top: -15px;
+  --urlbarview-background-color-hover: var(--tinter-hover);
+  --urlbarview-text-color-hover: var(--tinter-text);
+  --urlbarview-background-color-selected: var(--tinter-selected);
+  --urlbarview-text-color-selected: var(--tinter-text);
+  --urlbarview-text-color-action: var(--tinter-muted);
+  --urlbarview-text-color-secondary: var(--tinter-faint);
+  --urlbarview-separator-color: var(--tinter-border);
   display: flex !important;
   box-sizing: border-box !important;
   width: 100% !important;
-  max-width: none !important;
-  height: 48px !important;
-  transform: none !important;
-  min-height: 48px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
   color: var(--tinter-text) !important;
@@ -280,17 +292,28 @@ body {
   border-radius: 8px !important;
   box-shadow: none !important;
   font-family: var(--tinter-mono) !important;
-  font-size: 13px !important;
+  font-size: 12px !important;
+  overflow: visible !important;
 }
 
-#urlbar .urlbar-background {
+/* the input paints the top half of the card, the results popover paints the
+   bottom half, so the seam between them stays borderless. */
+#urlbar > .urlbar-background {
+  inset: 0 !important;
   background: var(--tinter-raised) !important;
   border: 1px solid var(--tinter-border) !important;
-  border-radius: 8px 8px 0 0 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  outline: 0 !important;
 }
 
-#urlbar:is([focused], [open]) .urlbar-background {
-  border-color: var(--tinter-accent) !important;
+#urlbar[popover-open] > .urlbar-background {
+  inset-block: 0 !important;
+  border-radius: 10px 10px 0 0 !important;
+  border: 1px solid var(--tinter-border) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  clip-path: none !important;
 }
 
 #urlbar .urlbar-input-container {
@@ -298,49 +321,52 @@ body {
   align-items: center !important;
   box-sizing: border-box !important;
   width: 100% !important;
-  height: 48px !important;
-  min-height: 48px !important;
-  padding: 0 12px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
   background: transparent !important;
   border: 0 !important;
+  border-radius: 8px !important;
   outline: 0 !important;
+  overflow: visible !important;
 }
 
 #urlbar .urlbar-input-box {
   display: flex !important;
   flex: 1 !important;
   align-items: center !important;
+  height: 100% !important;
   min-width: 0 !important;
-  height: 46px !important;
+  margin: 0 !important;
 }
 
-#urlbar-input {
+#urlbar-input,
+#urlbar-input.urlbar-input {
   display: block !important;
   flex: 1 !important;
+  box-sizing: border-box !important;
   width: 100% !important;
   min-width: 0 !important;
-  height: 46px !important;
-  min-height: 46px !important;
-  box-sizing: border-box !important;
+  height: 100% !important;
   margin: 0 !important;
-  padding: 0 10px !important;
-  background: var(--tinter-panel) !important;
+  padding: 0 !important;
+  background: transparent !important;
   color: var(--tinter-text) !important;
   caret-color: var(--tinter-accent) !important;
   font-family: var(--tinter-mono) !important;
   font-size: 13px !important;
-  line-height: 46px !important;
-  border: 1px solid var(--tinter-border) !important;
-  border-radius: 6px !important;
+  line-height: 40px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   outline: 0 !important;
 }
 
 #urlbar-input:focus {
-  border-color: var(--tinter-accent) !important;
+  border: 0 !important;
+  outline: 0 !important;
 }
 
 #urlbar-input::placeholder {
-  color: var(--tinter-muted) !important;
+  color: var(--tinter-faint) !important;
   opacity: 1 !important;
 }
 
@@ -349,69 +375,111 @@ body {
   color: var(--tinter-text) !important;
 }
 
-#urlbarView,
-#urlbar-results,
-#urlbarView-results {
-  background: var(--tinter-raised) !important;
-  color: var(--tinter-text) !important;
-  border-color: var(--tinter-border) !important;
+/* the results popover: a plain card that hangs off the input, no joint
+   background and no viewport-window scrolling of its own. */
+.urlbarView-background {
+  display: none !important;
 }
 
 .urlbarView:popover-open {
+  display: flex !important;
+  flex-direction: column !important;
   position: fixed !important;
-  inset: auto !important;
   position-anchor: --urlbar-anchor !important;
   position-area: block-end center !important;
+  inset: auto !important;
   inset-inline: 0 !important;
   justify-self: stretch !important;
+  box-sizing: border-box !important;
   width: auto !important;
-  max-width: min(640px, calc(100vw - 48px)) !important;
-  max-height: calc(100vh - 96px) !important;
+  max-width: none !important;
+  max-height: min(60vh, 560px) !important;
   margin: 0 !important;
-  overflow-y: auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
   overscroll-behavior: contain !important;
   background: var(--tinter-raised) !important;
+  color: var(--tinter-text) !important;
   border: 1px solid var(--tinter-border) !important;
   border-top: 0 !important;
-  border-radius: 0 0 8px 8px !important;
-  box-shadow: 0 12px 36px var(--tinter-shadow) !important;
-  --urlbarview-margin-inline: 0 !important;
-  --urlbarview-margin-block: 0 !important;
-  --urlbarview-results-padding: 0 !important;
-  --urlbarview-row-gutter: 0 !important;
-  --urlbar-inner-border-radius: 0 !important;
-  --urlbarview-row-padding-block: 6px !important;
-  --urlbarview-row-padding-inline: 10px !important;
-  --urlbarview-row-min-height: 32px !important;
-  --urlbarview-background-color-hover: var(--tinter-hover) !important;
-  --urlbarview-text-color-hover: var(--tinter-text) !important;
-  --urlbarview-background-color-selected: var(--tinter-selected) !important;
-  --urlbarview-text-color-selected: var(--tinter-text) !important;
-  --urlbarview-text-color-action: var(--tinter-accent) !important;
-  --urlbarview-text-color-secondary: var(--tinter-muted) !important;
-  --urlbarview-separator-color: var(--tinter-border) !important;
-  --urlbarview-small-font-size: 11px !important;
+  border-radius: 0 0 10px 10px !important;
+  box-shadow: 0 18px 44px var(--tinter-shadow) !important;
+  font-family: var(--tinter-mono) !important;
+}
+
+#urlbar[open] > .urlbarView > .urlbarView-results {
+  border-top: 0 !important;
+}
+
+.urlbarView-results {
+  box-sizing: border-box !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 6px !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+}
+
+/* the search engine chooser is a bare icon and caret, not a button-shaped pill.
+   moz-button sets its size tokens in its own shadow tree, so they need the
+   important flag to lose to this sheet. */
+#urlbar .searchmode-switcher {
+  height: 22px !important;
+  margin: 0 2px 0 0 !important;
+  --button-background-color: transparent !important;
+  --button-background-color-muted: transparent !important;
+  --button-background-color-muted-hover: var(--tinter-hover) !important;
+  --button-background-color-muted-active: var(--tinter-selected) !important;
+  --button-background-color-muted-selected: var(--tinter-selected) !important;
+  --button-background-color-hover: var(--tinter-hover) !important;
+  --button-background-color-active: var(--tinter-selected) !important;
+  --button-border: 0 !important;
+  --button-border-radius: 4px !important;
+  --button-min-height: 22px !important;
+  --button-padding: 1px 3px !important;
+  --button-padding-icon: 2px !important;
+  --button-size-icon: 14px !important;
+  --button-icon-fill: var(--tinter-muted) !important;
+  --button-icon-stroke: var(--tinter-muted) !important;
+  --button-text-color: var(--tinter-text) !important;
+  --button-text-color-muted: var(--tinter-muted) !important;
+  --button-text-color-muted-hover: var(--tinter-text) !important;
+  --button-font-size: 12px !important;
+  --button-font-size-small: 12px !important;
+}
+
+#urlbar .searchmode-switcher .searchmode-switcher-content {
+  gap: 2px !important;
+}
+
+#urlbar .searchmode-switcher .searchmode-switcher-dropmarker {
+  width: 10px !important;
+  height: 10px !important;
+  opacity: 0.75 !important;
+}
+
+/* the marionette badge only appears while a driver holds the browser. */
+#remote-control-box {
+  display: none !important;
 }
 
 .urlbarView-row {
+  display: flex !important;
+  align-items: center !important;
   box-sizing: border-box !important;
-  width: 100% !important;
-  min-height: 32px !important;
-  padding: 6px 10px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
   background: transparent !important;
   color: var(--tinter-text) !important;
   border: 0 !important;
-  border-bottom: 1px solid var(--tinter-border) !important;
-  border-radius: 0 !important;
-  font-family: var(--tinter-font) !important;
+  border-radius: 6px !important;
+  font-family: var(--tinter-mono) !important;
   font-size: 12px !important;
 }
 
-.urlbarView-row:last-child {
-  border-bottom: 0 !important;
-}
-
-.urlbarView-row:hover {
+.urlbarView-row:is(:hover, [menu-trigger]) {
   background: var(--tinter-hover) !important;
   color: var(--tinter-text) !important;
 }
@@ -422,47 +490,177 @@ body {
 }
 
 .urlbarView-row-inner {
-  padding-inline: 0 !important;
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 2px 8px !important;
+  overflow: hidden !important;
 }
 
-.urlbarView-results {
-  padding-block: 0 !important;
+/* the trailing row buttons (history, bookmark, and so on) are bare icons. */
+.urlbarView-row-buttons {
+  display: flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding-inline-end: 4px !important;
+}
+
+.urlbarView-button {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  padding: 3px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  -moz-context-properties: fill !important;
+  fill: var(--tinter-muted) !important;
+}
+
+.urlbarView-button:hover {
+  background: var(--tinter-hover) !important;
+  fill: var(--tinter-text) !important;
+}
+
+.urlbarView-no-wrap {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+/* one line per result, with the url trailing the title instead of dropping to a
+   second line when the window is tall. */
+@media screen and (min-height: 600px) {
+  .urlbarView-results[wrap] > .urlbarView-row > .urlbarView-row-inner {
+    flex-wrap: nowrap !important;
+  }
+
+  .urlbarView-results[wrap] > .urlbarView-row > .urlbarView-row-inner > .urlbarView-no-wrap {
+    flex: 0 1 auto !important;
+    flex-basis: auto !important;
+    max-width: calc(70% - 24px) !important;
+  }
+
+  .urlbarView-results[wrap] > .urlbarView-row[has-url] > .urlbarView-row-inner > .urlbarView-url,
+  .urlbarView-results[wrap] > .urlbarView-row[has-explanation] > .urlbarView-row-inner > .urlbarView-explanation {
+    margin: 0 0 0 8px !important;
+  }
+
+  .urlbarView-results[wrap] > .urlbarView-row[type="tabtosearch"] > .urlbarView-row-inner > .urlbarView-no-wrap {
+    flex-wrap: nowrap !important;
+  }
+
+  .urlbarView-results[wrap] > .urlbarView-row[type="tabtosearch"] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-action {
+    flex-basis: auto !important;
+    margin-inline-start: 8px !important;
+  }
 }
 
 .urlbarView-title {
-  color: var(--tinter-text) !important;
+  color: inherit !important;
+  font-family: var(--tinter-mono) !important;
   font-weight: 450 !important;
+  line-height: 20px !important;
 }
 
 .urlbarView-url,
 .urlbarView-explanation {
-  color: var(--tinter-accent) !important;
+  color: var(--tinter-faint) !important;
+  font-family: var(--tinter-mono) !important;
+  font-size: 11px !important;
+  line-height: 20px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.urlbarView-row[selected] .urlbarView-url,
+.urlbarView-row[selected] .urlbarView-explanation,
+.urlbarView-row:hover .urlbarView-url,
+.urlbarView-row:hover .urlbarView-explanation {
+  color: var(--tinter-muted) !important;
+}
+
+.urlbarView-action {
+  color: var(--tinter-muted) !important;
   font-size: 11px !important;
 }
 
-.urlbarView-favicon,
+.urlbarView-title-separator::before {
+  color: var(--tinter-faint) !important;
+}
+
+.urlbarView-favicon {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  margin: 0 8px 0 0 !important;
+  opacity: 0.9 !important;
+}
+
 .urlbarView-type-icon {
   width: 14px !important;
   height: 14px !important;
+  inset-inline-start: 6px !important;
 }
 
+/* group labels, drawn above the row they belong to rather than inside it. */
 .urlbarView-row[label] {
-  color: var(--tinter-muted) !important;
+  margin-block-start: 24px !important;
+}
+
+.urlbarView-row[label]::before {
+  color: var(--tinter-faint) !important;
+  font-family: var(--tinter-mono) !important;
   font-size: 10px !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
+  opacity: 1 !important;
+  top: -17px !important;
 }
 
+/* one quiet footer line under the results, like the shortcut hints in a command
+   palette. the engine list grows from the left, the settings button sits right. */
 .search-one-offs {
   display: flex !important;
   align-items: center !important;
-  gap: 12px !important;
-  padding: 6px 10px !important;
-  background: var(--tinter-panel) !important;
-  color: var(--tinter-muted) !important;
+  box-sizing: border-box !important;
+  gap: 8px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  background: var(--tinter-raised) !important;
+  color: var(--tinter-faint) !important;
   border-top: 1px solid var(--tinter-border) !important;
-  font-family: var(--tinter-font) !important;
+  font-family: var(--tinter-mono) !important;
   font-size: 11px !important;
+}
+
+.search-one-offs .search-panel-one-offs-header-label {
+  color: var(--tinter-faint) !important;
+  font-size: 11px !important;
+}
+
+.search-one-offs .search-setting-button {
+  margin-inline-start: auto !important;
+  padding: 2px !important;
+  background: transparent !important;
+  border: 0 !important;
+  -moz-context-properties: fill !important;
+  fill: var(--tinter-muted) !important;
+}
+
+.search-one-offs .search-setting-button:hover {
+  fill: var(--tinter-text) !important;
 }
 
 #browser {
