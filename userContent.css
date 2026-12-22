@@ -59,7 +59,29 @@
     --button-text-color-primary: light-dark(#f4f3ec, #191914) !important;
     --button-border-color: var(--tinter-border) !important;
     --button-border-radius: 6px !important;
+
+    /* zed is dense: small radii, tight spacing, smaller type. firefox scales
+       most about-page metrics off these, so shrinking them here shrinks the
+       whole page without touching each rule. */
+    --font-size-root: 13px !important;
+    --font-size-small: 0.85rem !important;
+    --font-size-large: 1rem !important;
+    --font-size-xlarge: 1.15rem !important;
+    --font-size-xxlarge: 1.3rem !important;
+    --size-sidebar: 264px !important;
+    --page-space-block-start: 12px !important;
+    --space-xsmall: 0.2rem !important;
+    --space-small: 0.4rem !important;
+    --space-medium: 0.6rem !important;
+    --space-large: 0.8rem !important;
+    --space-xlarge: 1.1rem !important;
+    --space-xxlarge: 1.5rem !important;
+    --card-padding: 0.6rem !important;
+    --card-border-radius: 8px !important;
     --border-radius-small: 6px !important;
+    --border-radius-medium: 6px !important;
+    --border-radius-xlarge: 8px !important;
+    --button-padding-inline: 0.65rem !important;
   }
 
   html {
@@ -76,15 +98,50 @@
     font-family: var(--tinter-font) !important;
   }
 
+  /* firefox pads the settings pane itself on top of the card padding. */
+  .main-content {
+    padding: 0 16px 16px !important;
+  }
+
+  /* wide monospace labels push the category list past its column, which gives
+     the sidebar a horizontal scrollbar. clip instead of scrolling. */
+  #categories,
+  moz-page-nav {
+    overflow-x: clip !important;
+  }
+
+  /* firefox spaces the sidebar rows a full type step apart. */
+  moz-page-nav {
+    gap: 2px !important;
+  }
+
+  moz-page-nav hr,
+  .nav-separator {
+    margin-block: 4px !important;
+  }
+
   /* the settings and add-ons sidebars draw their selected pill from their own
      tokens, which are set on the host and beat plain inheritance. */
   moz-page-nav-button {
+    --page-nav-button-padding: 3px 6px !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    /* the row picks up --button-background-color, which is the raised surface
+       here. only the selected row should carry a background. */
+    --page-nav-button-background-color: transparent !important;
+    --page-nav-button-background-color-hover: transparent !important;
+    --page-nav-button-background-color-active: transparent !important;
     --page-nav-button-background-color-selected: var(--tinter-selected) !important;
-    --page-nav-button-background-color-hover: var(--tinter-hover) !important;
-    --page-nav-button-background-color-active: var(--tinter-selected) !important;
+    --page-nav-button-text-color-hover: var(--tinter-text) !important;
     --page-nav-button-text-color-selected: var(--tinter-text) !important;
     --page-nav-button-border-radius: 6px !important;
     --page-nav-button-border-radius-focused: 6px !important;
     --page-nav-button-indicator-background-color: transparent !important;
+  }
+
+  /* firefox fades the nav row background over 150ms. instant instead. */
+  button,
+  a[href] {
+    transition: none !important;
   }
 }
