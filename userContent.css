@@ -1,0 +1,90 @@
+/* frog palette for firefox's privileged pages. firefox ships a violet accent
+   and blue-grey surfaces, so about:preferences (and the other about pages that
+   share the same design tokens) get the editor's colours instead. */
+
+@-moz-document url-prefix("about:") {
+  :root {
+    --tinter-bg: light-dark(#f4f3ec, #191914) !important;
+    --tinter-panel: light-dark(#e7e6df, #12120e) !important;
+    --tinter-raised: light-dark(#e7e6df, #1c1c17) !important;
+    --tinter-hover: light-dark(#d4d3ca, #22221b) !important;
+    --tinter-selected: light-dark(#c3c2b8, #323228) !important;
+    --tinter-border: light-dark(#c3c1b6, #2a2a26) !important;
+    --tinter-line: light-dark(#a9a793, #5b5b4b) !important;
+    --tinter-text: light-dark(#5f5e4e, #bdbd97) !important;
+    --tinter-muted: light-dark(#6c6b5a, #9c9c7d) !important;
+    --tinter-faint: light-dark(#878573, #7c7c63) !important;
+    --tinter-accent: light-dark(#36a166, #e7ff99) !important;
+    --tinter-font: "Maple Mono", "Maple Mono NF", monospace !important;
+
+    /* surfaces */
+    --background-color-canvas: var(--tinter-bg) !important;
+    --background-color-box: var(--tinter-panel) !important;
+    --background-color-box-info: var(--tinter-raised) !important;
+    --background-color-card: var(--tinter-panel) !important;
+    --background-color-canvas-hover: var(--tinter-hover) !important;
+
+    /* text */
+    --text-color: var(--tinter-text) !important;
+    --text-color-deemphasized: var(--tinter-muted) !important;
+    --text-color-deemphasized-strong: var(--tinter-faint) !important;
+    --text-color-list-item-hover: var(--tinter-text) !important;
+
+    /* borders */
+    --border-color: var(--tinter-border) !important;
+    --border-color-card: var(--tinter-border) !important;
+    --border-color-deemphasized: var(--tinter-border) !important;
+    --border-color-interactive: var(--tinter-line) !important;
+    --border-color-selected: var(--tinter-line) !important;
+
+    /* accent and links */
+    --color-accent-primary: var(--tinter-accent) !important;
+    --color-accent-primary-hover: var(--tinter-accent) !important;
+    --color-accent-primary-active: var(--tinter-accent) !important;
+    --link-color: var(--tinter-accent) !important;
+    --link-color-hover: var(--tinter-accent) !important;
+    --link-color-active: var(--tinter-accent) !important;
+    --focus-outline-color: var(--tinter-accent) !important;
+
+    /* controls */
+    --input-background-color: var(--tinter-raised) !important;
+    --input-border-color: var(--tinter-border) !important;
+    --input-text-color: var(--tinter-text) !important;
+    --button-background-color: var(--tinter-raised) !important;
+    --button-background-color-hover: var(--tinter-hover) !important;
+    --button-background-color-active: var(--tinter-selected) !important;
+    --button-background-color-selected: var(--tinter-selected) !important;
+    --button-background-color-primary: var(--tinter-accent) !important;
+    --button-text-color: var(--tinter-text) !important;
+    --button-text-color-primary: light-dark(#f4f3ec, #191914) !important;
+    --button-border-color: var(--tinter-border) !important;
+    --button-border-radius: 6px !important;
+    --border-radius-small: 6px !important;
+  }
+
+  html {
+    font-family: var(--tinter-font) !important;
+  }
+
+  body,
+  button,
+  input,
+  select,
+  textarea,
+  menulist,
+  toolbarbutton {
+    font-family: var(--tinter-font) !important;
+  }
+
+  /* the settings and add-ons sidebars draw their selected pill from their own
+     tokens, which are set on the host and beat plain inheritance. */
+  moz-page-nav-button {
+    --page-nav-button-background-color-selected: var(--tinter-selected) !important;
+    --page-nav-button-background-color-hover: var(--tinter-hover) !important;
+    --page-nav-button-background-color-active: var(--tinter-selected) !important;
+    --page-nav-button-text-color-selected: var(--tinter-text) !important;
+    --page-nav-button-border-radius: 6px !important;
+    --page-nav-button-border-radius-focused: 6px !important;
+    --page-nav-button-indicator-background-color: transparent !important;
+  }
+}
