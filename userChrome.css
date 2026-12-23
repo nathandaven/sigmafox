@@ -808,8 +808,52 @@ button-group.tools-and-extensions > * {
 #nav-bar .toolbarbutton-1,
 #PanelUI-button {
   align-self: center !important;
+  min-width: 24px !important;
   max-height: 24px !important;
   min-height: 24px !important;
+}
+
+/* the icon box is the hover square, so it has to stay at 22 while the glyph
+   inside drops to 14. the hamburger keeps its icon inside a badge stack and
+   needs the same treatment, or it renders a head taller than the rest. */
+.toolbarbutton-1 > .toolbarbutton-icon {
+  box-sizing: border-box !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 4px !important;
+}
+
+#PanelUI-menu-button {
+  padding: 0 var(--toolbarbutton-padding-outer) !important;
+}
+
+#PanelUI-menu-button > .toolbarbutton-badge-stack {
+  box-sizing: border-box !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 4px !important;
+}
+
+#PanelUI-menu-button > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  width: 14px !important;
+  min-width: 14px !important;
+  height: 14px !important;
+  min-height: 14px !important;
+}
+
+/* the icon box paints its own hover square. painting the button as well draws
+   a second, larger square around the first. */
+#nav-bar .toolbarbutton-1:hover,
+#nav-bar .toolbarbutton-1[open],
+#PanelUI-button:hover,
+#PanelUI-button[open],
+#PanelUI-menu-button:hover,
+#PanelUI-menu-button[open] {
+  background: transparent !important;
 }
 
 #PanelUI-button {
@@ -856,6 +900,24 @@ sidebar-main {
   background: var(--tinter-panel) !important;
   border-bottom: 1px solid var(--tinter-border) !important;
   color: var(--tinter-text) !important;
+}
+
+/* empty space in the sidebar moves the window, the way the toolbar does. every
+   thing you can click opts back out, or the drag eats the click. */
+#vertical-tabs,
+#tabbrowser-tabs[orient="vertical"],
+#tabbrowser-tabs[orient="vertical"] #tabbrowser-arrowscrollbox {
+  -moz-window-dragging: drag !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab,
+#tabbrowser-tabs[orient="vertical"] tab-group,
+#tabbrowser-tabs[orient="vertical"] #tabbrowser-arrowscrollbox-periphery,
+#tabbrowser-tabs[orient="vertical"] #tabs-newtab-button,
+#tabbrowser-tabs[orient="vertical"] #vertical-tabs-newtab-button,
+#tabbrowser-tabs[orient="vertical"] .tab-close-button,
+#drag-to-pin-promo-card {
+  -moz-window-dragging: no-drag !important;
 }
 
 #tabbrowser-tabs[orient="vertical"] {
@@ -1240,21 +1302,6 @@ panel:has(iframe) {
   max-width: 320px !important;
 }
 
-#unified-extensions-view .panel-header {
-  box-sizing: border-box !important;
-  height: 28px !important;
-  min-height: 28px !important;
-  padding: 0 8px !important;
-}
-
-#unified-extensions-view .panel-header > h1 {
-  margin: 0 !important;
-  color: var(--tinter-text) !important;
-  font-size: 12px !important;
-  font-weight: 450 !important;
-  text-align: start !important;
-}
-
 #unified-extensions-view .panel-subview-body {
   padding: 4px !important;
 }
@@ -1327,18 +1374,92 @@ panel:has(iframe) {
   display: none !important;
 }
 
+/* a toolbarbutton that overflowed keeps its toolbar padding and its 22px icon
+   box, so reload lands at 34px in a menu of 22px rows. give it the row rhythm
+   and the 14px glyph the other rows use. */
+#widget-overflow .toolbarbutton-1 {
+  box-sizing: border-box !important;
+  min-height: 22px !important;
+  max-height: 24px !important;
+  padding: 1px 8px !important;
+}
+
+/* a wrapper takes the row padding and the button inside it drops its own, or the
+   two stack and the row sits 8px right of every other one. */
+#widget-overflow toolbaritem {
+  box-sizing: border-box !important;
+  min-height: 22px !important;
+  max-height: 24px !important;
+  padding: 1px 8px !important;
+  border-radius: 5px !important;
+  color: var(--tinter-text) !important;
+  font-family: var(--tinter-font) !important;
+  font-size: 12px !important;
+}
+
+#widget-overflow toolbaritem > .toolbarbutton-1 {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+}
+
+/* the wrapper is the row, so it carries the hover fill. the button inside it
+   keeps a transparent one, or the fill lands twice. */
+#widget-overflow toolbaritem:hover,
+#widget-overflow toolbaritem > .toolbarbutton-1:hover {
+  background: var(--tinter-selected) !important;
+  color: var(--tinter-text) !important;
+}
+
+#widget-overflow toolbaritem:hover > .toolbarbutton-1 {
+  background: transparent !important;
+}
+
+/* the panels inherit the toolbar's icon-size calc, so cut it off at the token and
+   again on the element. a pinned stop-reload-button nests its icon inside the
+   button, hence a descendant selector rather than a child one. */
+#widget-overflow {
+  --toolbarbutton-icon-size: 14px !important;
+  --toolbarbutton-padding-inner: 0 !important;
+}
+
+#widget-overflow .toolbarbutton-icon {
+  box-sizing: border-box !important;
+  width: 14px !important;
+  min-width: 14px !important;
+  max-width: 14px !important;
+  height: 14px !important;
+  min-height: 14px !important;
+  max-height: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 #appMenu-popup .panel-subview-body,
 #widget-overflow .panel-subview-body {
   padding: 4px !important;
 }
 
+/* the customize row sits outside the padded subview body, so it hangs 4px left
+   of every other row in the panel. */
+#widget-overflow #overflowMenu-customize-button {
+  margin-inline: 4px !important;
+}
+
+/* rows are one line tall when the label fits and grow when it wraps, so no
+   max-height here. a cap clips the second line into the row below it. */
 menuitem,
 .subviewbutton,
 #widget-overflow-list > toolbarbutton,
 #widget-overflow-fixed-list > toolbarbutton {
   box-sizing: border-box !important;
   min-height: 22px !important;
-  max-height: 24px !important;
+  max-height: none !important;
   margin: 0 !important;
   padding: 1px 8px !important;
   border: 0 !important;
@@ -1346,6 +1467,7 @@ menuitem,
   color: var(--tinter-text) !important;
   font-family: var(--tinter-font) !important;
   font-size: 12px !important;
+  line-height: 1.35 !important;
 }
 
 #appMenu-update-banner,
@@ -1358,7 +1480,10 @@ menuitem,
    sign-in stays reachable from settings. */
 #appMenu-fxa-sign-in-promo,
 #appMenu-fxa-status2,
-#appMenu-fxa-separator {
+#appMenu-fxa-separator,
+#PanelUI-fxa-menu-sign-in-promo,
+#PanelUI-fxa-menu-signed-out-card,
+#PanelUI-fxa-menu-signed-out-separator {
   display: none !important;
 }
 
@@ -1419,18 +1544,21 @@ toolbarseparator {
   display: none !important;
 }
 
-/* submenu header: one short row with the back arrow, not a tall banner. */
-#appMenu-popup .panel-header {
+/* submenu header: one short row with the back arrow, not a tall banner. every
+   panel builds this header the same way, so one rule covers them all. */
+.panel-header {
   box-sizing: border-box !important;
   display: flex !important;
   align-items: center !important;
+  justify-content: flex-start !important;
   height: 28px !important;
   min-height: 28px !important;
   margin: 0 !important;
   padding: 0 8px !important;
 }
 
-#appMenu-popup .panel-header > h1 {
+.panel-header > h1 {
+  flex: 1 !important;
   margin: 0 !important;
   color: var(--tinter-text) !important;
   font-family: var(--tinter-font) !important;
@@ -1458,8 +1586,10 @@ toolbarseparator {
   fill: var(--tinter-text) !important;
 }
 
-/* the device-switch and account cards are marketing panels, not menu rows. */
-#appMenu-popup moz-promo {
+/* the device-switch and account cards are marketing panels, not menu rows. the
+   account view also ends in three ad rows with a paragraph each. */
+#appMenu-popup moz-promo,
+#PanelUI-fxa-cta-menu {
   display: none !important;
 }
 
@@ -1525,9 +1655,13 @@ toolbarseparator {
 }
 
 .menuitem-iconic > .menu-iconic-icon,
-.subviewbutton > .toolbarbutton-icon {
+.subviewbutton > .toolbarbutton-icon,
+.subviewbutton > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+.subviewbutton-nav > .toolbarbutton-badge-stack > .toolbarbutton-icon {
   width: 14px !important;
+  min-width: 14px !important;
   height: 14px !important;
+  min-height: 14px !important;
 }
 
 menuitem:hover,

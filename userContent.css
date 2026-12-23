@@ -115,7 +115,7 @@
   .page-nav-heading-wrapper {
     margin-block-end: 10px !important;
     padding-block-end: 4px !important;
-    margin-block-start: 4px !important;
+    margin-block-start: 14px !important;
   }
 
   /* toggle switches: the off knob used the border colour, which left it dim
