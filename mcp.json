@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "firefox-css-theme": {
+            "command": "pnpx",
+            "args": [
+                "-y",
+                "firefox-css-theme",
+                "mcp"
+            ]
+        }
+    }
+}
