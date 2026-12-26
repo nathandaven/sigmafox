@@ -694,13 +694,72 @@ body {
   max-width: var(--sidebar-expanded-launcher-width) !important;
 }
 
-#sidebar-container:not([sidebar-launcher-expanded]) {
-  display: none !important;
+/* a closed sidebar keeps a 24px handle in the top-left corner, not the whole
+   left edge, so reaching for the window never opens it by accident. the
+   container stays in the grid, invisible and out of the pointer's way, so
+   firefox keeps measuring the real layout. */
+body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])) #sidebar-container:not([sidebar-launcher-expanded], [hidden]) {
+  display: flex !important;
+  box-sizing: border-box !important;
+  width: var(--sidebar-expanded-launcher-width) !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* the handle lives on the bar, which starts at the window corner in both
+   states. the bar is hidden and inert while the sidebar is closed, so only the
+   handle takes the pointer, and its buttons paint over the handle once the
+   peek is open. */
+body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded], [hidden])) #navigator-toolbox::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 auto auto 0 !important;
+  width: 24px !important;
+  height: 24px !important;
+  pointer-events: auto !important;
+}
+
+/* holding the corner for a beat is what opens the peek, so brushing past it on
+   the way to the window never flicks the chrome in and out. */
+@keyframes tinter-peek-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* hovering the handle, then the bar or the sidebar, puts the whole chrome back
+   over the page. the peek floats, so the page underneath never reflows. the
+   fade delays the open and never the close, so brushing the corner does
+   nothing and leaving it always snaps shut. */
+:root:not([inFullscreen], [inDOMFullscreen]) body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded]):hover, #navigator-toolbox:hover):not(:has(#urlbar-container:hover)) #sidebar-container:not([sidebar-launcher-expanded], [hidden]) {
+  z-index: 99 !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transition: opacity 120ms ease-out 160ms !important;
+}
+
+:root:not([inFullscreen], [inDOMFullscreen]) body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded]):hover, #navigator-toolbox:hover):not(:has(#urlbar-container:hover)) #navigator-toolbox {
+  background: var(--tinter-panel) !important;
+  border-right: 1px solid var(--tinter-border) !important;
+  pointer-events: auto !important;
+  animation: tinter-peek-in 120ms ease-out 160ms both !important;
+}
+
+:root:not([inFullscreen], [inDOMFullscreen]) body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded]):hover, #navigator-toolbox:hover):not(:has(#urlbar-container:hover)) #nav-bar {
+  visibility: visible !important;
+  pointer-events: auto !important;
 }
 
 body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded])) #navigator-toolbox {
   background: transparent !important;
   border: 0 !important;
+  pointer-events: none !important;
 }
 
 body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded])) #nav-bar {
@@ -785,11 +844,13 @@ body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar
 }
 
 /* the sidebar footer spreads its buttons across the full width, which strands
-   four icons far apart. pack them at the start. */
+   four icons far apart, and stacks them in a column while the launcher is
+   collapsed. pack them in a row at the start. */
 .buttons-wrapper,
 button-group.tools-and-extensions {
   width: auto !important;
   flex: 0 1 auto !important;
+  flex-direction: row !important;
   justify-content: flex-start !important;
   gap: 2px !important;
 }
@@ -1054,6 +1115,8 @@ sidebar-main {
   width: 100% !important;
 }
 
+/* the collapsed launcher drops the new tab label. both buttons keep it. */
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) #tabs-newtab-button > .toolbarbutton-text,
 #tabbrowser-tabs[orient="vertical"]:not([expanded]) #vertical-tabs-newtab-button > .toolbarbutton-text {
   display: block !important;
 }
@@ -1129,6 +1192,7 @@ sidebar-main {
   box-shadow: none !important;
   font-family: var(--tinter-font) !important;
   font-size: 12px !important;
+  font-size-adjust: none !important;
   font-weight: 450 !important;
   line-height: 24px !important;
   letter-spacing: 0 !important;
@@ -1150,6 +1214,12 @@ sidebar-main {
   border-radius: 0 !important;
   transform: translateY(-2px) rotate(45deg) !important;
   vertical-align: middle !important;
+}
+
+/* the collapsed launcher keeps only the first letter of a group label by
+   zeroing the font size adjustment, so the text vanishes. size it normally. */
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-group-label::first-letter {
+  font: inherit !important;
 }
 
 #tabbrowser-tabs[orient="vertical"] tab-group[collapsed] .tab-group-label {
