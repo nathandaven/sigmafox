@@ -162,11 +162,39 @@ body {
   border-bottom: 0 !important;
 }
 
-#toolbar-menubar,
 #TabsToolbar,
 #PersonalToolbar,
 #personal-bookmarks,
 #wrapper-personal-bookmarks {
+  display: none !important;
+}
+
+/* the window buttons live in the menubar on macos, and a bar with no box hides
+   them, which is what the closed sidebar wants. the peek brings the menubar
+   back as a plain strip at the window corner, nudged so the buttons land where
+   they sit when the bar is not there, not four pixels off it. */
+#toolbar-menubar {
+  display: none !important;
+}
+
+:root:not([inFullscreen], [inDOMFullscreen]) body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded]):hover, #navigator-toolbox:hover):not(:has(#urlbar-container:hover)) #toolbar-menubar {
+  display: flex !important;
+  position: absolute !important;
+  inset: 0 auto auto 4px !important;
+  box-sizing: border-box !important;
+  width: max-content !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+}
+
+/* only the window buttons belong in that strip, so a build that also fills the
+   menubar with menus shows nothing else. */
+#toolbar-menubar > :not(.titlebar-buttonbox-container) {
   display: none !important;
 }
 
@@ -706,49 +734,51 @@ body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])) #sidebar-con
   overflow: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
+  transition: opacity 220ms ease-out 350ms !important;
 }
 
 /* the handle lives on the bar, which starts at the window corner in both
    states. the bar is hidden and inert while the sidebar is closed, so only the
    handle takes the pointer, and its buttons paint over the handle once the
-   peek is open. */
+   peek is open. it spans the mac window buttons as well, so reaching for them
+   counts as reaching for the chrome. */
 body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded], [hidden])) #navigator-toolbox::before {
   content: "" !important;
   position: absolute !important;
   inset: 0 auto auto 0 !important;
-  width: 24px !important;
-  height: 24px !important;
+  width: 80px !important;
+  height: 36px !important;
   pointer-events: auto !important;
 }
 
-/* holding the corner for a beat is what opens the peek, so brushing past it on
-   the way to the window never flicks the chrome in and out. */
-@keyframes tinter-peek-in {
+/* leaving the peek holds it for a beat and then fades it. the mac window
+   buttons take the pointer out of the page, so crossing them reads as leaving
+   and the hold is what keeps the chrome up while that happens. */
+@keyframes tinter-peek-out {
   from {
-    opacity: 0;
+    opacity: 1;
   }
 
   to {
-    opacity: 1;
+    opacity: 0;
   }
 }
 
 /* hovering the handle, then the bar or the sidebar, puts the whole chrome back
-   over the page. the peek floats, so the page underneath never reflows. the
-   fade delays the open and never the close, so brushing the corner does
-   nothing and leaving it always snaps shut. */
+   over the page. the peek floats, so the page underneath never reflows, and it
+   opens at once: only the close is held. */
 :root:not([inFullscreen], [inDOMFullscreen]) body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded]):hover, #navigator-toolbox:hover):not(:has(#urlbar-container:hover)) #sidebar-container:not([sidebar-launcher-expanded], [hidden]) {
   z-index: 99 !important;
   opacity: 1 !important;
   pointer-events: auto !important;
-  transition: opacity 120ms ease-out 160ms !important;
+  transition: none !important;
 }
 
 :root:not([inFullscreen], [inDOMFullscreen]) body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded]):hover, #navigator-toolbox:hover):not(:has(#urlbar-container:hover)) #navigator-toolbox {
   background: var(--tinter-panel) !important;
   border-right: 1px solid var(--tinter-border) !important;
   pointer-events: auto !important;
-  animation: tinter-peek-in 120ms ease-out 160ms both !important;
+  animation: none !important;
 }
 
 :root:not([inFullscreen], [inDOMFullscreen]) body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded]):hover, #navigator-toolbox:hover):not(:has(#urlbar-container:hover)) #nav-bar {
@@ -760,6 +790,7 @@ body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar
   background: transparent !important;
   border: 0 !important;
   pointer-events: none !important;
+  animation: tinter-peek-out 220ms ease-out 350ms !important;
 }
 
 body:not(:has(#sidebar-box[sidebarcommand="viewCustomizeSidebar"])):has(#sidebar-container:not([sidebar-launcher-expanded])) #nav-bar {
